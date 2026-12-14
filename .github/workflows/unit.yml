@@ -2,7 +2,7 @@ name: Unit Tests & Linting
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'fork-sync/**']
   pull_request:
   schedule:
     - cron: "0 0 * * *"

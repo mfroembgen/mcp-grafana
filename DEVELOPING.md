@@ -122,3 +122,13 @@ The React shell in `ui/mcp-apps` has its own version and its own tags (`mcp-shel
 ### CHANGELOG format
 
 release-please writes the entries of each merged PR, grouped by commit type: **Features** (`feat`), **Bug Fixes** (`fix`) and **Performance Improvements** (`perf`). Other types, such as `chore` and `docs`, are left out. Releases up to 2.6.0 were written by hand in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
+
+## Maintained fork images
+
+The fork keeps upstream tags on their original commits and carries its patches
+on main. Branch and pull request runs build images without publishing them.
+
+After review and CI, check that both version tags are unused in GHCR. Dispatch
+the Docker workflow on main to publish the upstream version and its `-alpine`
+variant for Linux amd64 and arm64. Both images include a source revision label
+and attestations. The workflow leaves the floating tags unchanged.
